@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.security.SecureRandom;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -25,6 +26,7 @@ public class TransactionEventConsumer {
     private final RedisTemplate<String, String> redisTemplate;
     private final TransactionService transactionService;
     private static final long OTP_EXPIRY_MINUTES = 5;
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
@@ -54,7 +56,7 @@ public class TransactionEventConsumer {
             }
 
             // Generate 6 digit otp
-            String otp = String.format("%06d", (int) (Math.random() * 900000) + 100000);
+            String otp = String.format("%06d", SECURE_RANDOM.nextInt(900_000) + 100_000);
 
             // Store OTP in Redis - expires in 5 minutes
             String otpKey = "verification:otp" + transactionId;
