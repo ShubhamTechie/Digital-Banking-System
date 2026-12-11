@@ -44,7 +44,7 @@ flowchart TB
 | Transaction Service | Initiates transfers, records transaction state, calls Account Service, publishes events, verifies OTP, and performs refund/compensation actions. |
 | Fraud Detection Service | Consumes initiated transactions and checks transaction velocity, amount deviation, and amount relative to balance. |
 | Payment Service | Creates Razorpay orders, persists payment state, handles captured/failed webhook events, and publishes payment events. |
-| Notification Service | Consumes transaction, fraud, OTP, refund, and payment events. The current implementation writes notification content to application logs. |
+| Notification Service | Consumes transaction, fraud, OTP, refund, and payment events. The current implementation writes non-secret notification content to application logs. OTP events are consumed without printing the OTP; no secure SMS/email provider is configured yet. |
 | Kafka | Carries asynchronous business events between services. |
 | Redis | Stores OTP values with a five-minute expiry and fraud velocity/average-amount counters; also backs gateway rate limiting. |
 | MySQL | Stores account, transaction, and payment data in separate schemas configured by the services. |
@@ -139,8 +139,8 @@ These are demonstration rules, not a production fraud model. The current average
 2. Add Kafka retry topics, dead-letter handling, and explicit event schemas.
 3. Make transfer state transitions and compensation idempotent.
 4. Validate Razorpay webhook signatures and reject replayed events.
-5. Avoid logging OTP values; deliver them through a real notification provider and store only a secure representation where appropriate.
+5. OTP values are no longer written to application logs. Integrate a secure SMS/email provider before enabling customer delivery; protect the OTP Kafka topic with TLS, ACLs, and restricted consumer access.
 6. Add authentication/authorization and account ownership checks at API boundaries.
 7. Add integration tests for duplicate events, insufficient balance, fraud decisions, OTP expiry, and compensation failures.
 8. Add observability with correlation IDs, structured logs, metrics, and distributed tracing.
-9. Add CI checks and remove committed build output and local credentials.
+9. Add CI checks and remove committed build output. `.env` has been removed from the current branches and rewritten Git history; continue using `.env.example` as a placeholder template only.
