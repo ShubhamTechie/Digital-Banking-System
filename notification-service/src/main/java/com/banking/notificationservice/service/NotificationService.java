@@ -72,16 +72,10 @@ public class NotificationService {
             String amount = payload.get("amount").toString();
             String reason = (String) payload.get("reason");
 
-            sendAlert(accountNumber,
-                    "🔐 TRANSACTION VERIFICATION REQUIRED",
-                    String.format(
-                            "Suspicious activity detected on your account. " +
-                                    "Reason: %s. " +
-                                    "A transaction of ₹%s is pending verification. " +
-                                    "Your OTP is: %s. Valid for 5 minutes. " +
-                                    "If this wasn't you — ignore this message. " +
-                                    "Transaction will be cancelled and amount refunded automatically.",
-                            reason, amount, otp, transactionId, otp));
+            // Never write the OTP to application logs. A real SMS/email provider
+            // must be integrated before enabling customer delivery.
+            log.warn("OTP notification received for transaction {} but no secure notification provider is configured. OTP value was not logged.",
+                    transactionId);
 
         } catch (Exception e) {
             log.error("Error sending OTP notification: {}",
