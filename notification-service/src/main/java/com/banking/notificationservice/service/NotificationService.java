@@ -66,15 +66,11 @@ public class NotificationService {
     public void consumeOtpGenerated(
             @Payload Map<String, Object> payload) {
         try {
-            String accountNumber = (String) payload.get("accountNumber");
-            String otp = (String) payload.get("otp");
             String transactionId = (String) payload.get("transactionId");
-            String amount = payload.get("amount").toString();
-            String reason = (String) payload.get("reason");
 
-            // Never write the OTP to application logs. A real SMS/email provider
-            // must be integrated before enabling customer delivery.
-            log.warn("OTP notification received for transaction {} but no secure notification provider is configured. OTP value was not logged.",
+            // Do not log or print the OTP. Integrate a secure SMS/email provider
+            // before delivering OTPs to customers.
+            log.warn("OTP notification received for transaction {} but no secure notification provider is configured.",
                     transactionId);
 
         } catch (Exception e) {
