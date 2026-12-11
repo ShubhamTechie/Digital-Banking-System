@@ -55,7 +55,7 @@ The system uses an API Gateway for client routing, independently packaged Spring
 
 ### Event-driven notifications
 - Consume transaction completion, fraud, OTP, refund, and payment events.
-- Current notification implementation writes message content to application logs; external email/SMS delivery is not implemented in the inspected source.
+- Notification consumers currently write non-secret messages to application logs; external email/SMS delivery is not implemented. OTP values are deliberately not written to logs until a secure delivery provider is integrated.
 
 ## Technology stack
 
@@ -104,7 +104,11 @@ cd Digital-Banking-System
 
 ### Configure environment variables
 
-Create a local `.env` file from your own credentials/configuration. Do not commit real passwords or payment-gateway secrets.
+Copy the safe template to a local `.env` file, then replace the placeholders with your own credentials. The `.env` file is ignored by Git; never commit real passwords or payment-gateway secrets.
+
+```bash
+cp .env.example .env
+```
 
 Expected variables in the Compose configuration include:
 
