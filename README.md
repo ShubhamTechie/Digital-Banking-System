@@ -9,7 +9,7 @@ A Java 17 and Spring Boot microservices project that models core digital-banking
 
 The system uses an API Gateway for client routing, independently packaged Spring Boot services for business capabilities, REST calls for selected synchronous operations, and Kafka events for asynchronous workflow steps.
 
-See the detailed [Architecture and Transaction Flow](docs/architecture.md).
+**Architecture documentation:** [Service architecture and money-transfer sequence](docs/architecture.md)
 
 ## Services
 
@@ -68,12 +68,6 @@ See the detailed [Architecture and Transaction Flow](docs/architecture.md).
 - **Payment integration:** Razorpay Java SDK
 - **Build:** Maven
 - **Local infrastructure:** Docker Compose, Kafka, Zookeeper, Redis, MySQL
-
-## Architecture diagram
-
-![Digital Banking System architecture](docs/architecture.md)
-
-The diagram source and sequence flow are maintained in [docs/architecture.md](docs/architecture.md).
 
 ## Repository structure
 
